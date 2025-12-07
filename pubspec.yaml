@@ -1,0 +1,86 @@
+name: micro_frontend
+description: "A new Flutter project."
+
+
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.1
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  core:
+    path: modules/core
+
+  login:
+    path: modules/login
+
+  dashboard:
+    path: modules/dashboard
+
+  profile:
+    path: modules/profile
+
+  setting:
+    path: modules/setting
+    
+  cupertino_icons: ^1.0.8
+  go_router: ^17.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  
+  
+  
+  
+  
+  flutter_lints: ^6.0.0
+
+
+
+
+
+flutter:
+
+  
+  
+  
+  uses-material-design: true
+
+  
+  
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
