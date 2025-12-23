@@ -1,3 +1,4 @@
+import 'package:core/app_state.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _onLogin(BuildContext context) {
     if (_formKey.currentState!.validate()) {
+      AppState.userName = 'Pankaj Ram';
       context.go('/dashboard');
     }
   }
