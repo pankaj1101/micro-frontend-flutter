@@ -1,5 +1,5 @@
 import 'package:go_router/go_router.dart';
-import 'package:login/login.dart';
+import 'package:login/presentation/screens/login_screen.dart';
 
 class LoginRoutes {
   static const path = '/login';

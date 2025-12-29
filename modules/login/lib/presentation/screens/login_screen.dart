@@ -1,15 +1,17 @@
 import 'package:core/app_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:login/presentation/providers/login_providers.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
 
   final TextEditingController _mobileController = TextEditingController();
@@ -20,12 +22,30 @@ class _LoginScreenState extends State<LoginScreen> {
   void _onLogin(BuildContext context) {
     if (_formKey.currentState!.validate()) {
       AppState.userName = 'Pankaj Ram';
-      context.go('/dashboard');
+      ref
+          .read(loginProvider.notifier)
+          .login(_mobileController.text, _passwordController.text);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(loginProvider, (prev, next) {
+      if (prev == next) return;
+
+      if (next.loginResponse != null) {
+        context.go('/dashboard');
+      }
+
+      if (next.errorMessage != null) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(next.errorMessage ?? '')));
+      }
+    });
+
+    final state = ref.watch(loginProvider);
+
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
       body: SafeArea(
@@ -144,7 +164,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       SizedBox(
                         height: 48,
                         child: ElevatedButton(
-                          onPressed: () => _onLogin(context),
+                          onPressed: state.isLoading
+                              ? null
+                              : () => _onLogin(context),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.orange,
                             foregroundColor: Colors.white,
@@ -152,10 +174,12 @@ class _LoginScreenState extends State<LoginScreen> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                           ),
-                          child: const Text(
-                            "Login",
-                            style: TextStyle(fontSize: 16),
-                          ),
+                          child: state.isLoading
+                              ? CircularProgressIndicator()
+                              : const Text(
+                                  "Login",
+                                  style: TextStyle(fontSize: 16),
+                                ),
                         ),
                       ),
                     ],
